@@ -317,15 +317,40 @@ select.input { padding-right: 2rem; }
 .table .t-term { font-weight: var(--fw-bold); }
 .table .t-ipa { color: var(--c-accent); white-space: nowrap; font-weight: var(--fw-medium); }
 .table .t-ex { font-style: italic; }
-.table-wrap { background: var(--c-surface); border: var(--border-w) solid var(--c-border); border-radius: var(--radius-lg); overflow: hidden; }
+.table-wrap { background: var(--c-surface); border: var(--border-w) solid var(--c-border); border-radius: var(--radius-lg); overflow: clip; }
 .audio-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#panel-glossario { max-width: 80rem; }
 
-@media (max-width: 54.99rem) {
+/* Schermi larghi: tabella a 6 colonne con larghezze fisse */
+@media (min-width: 75rem) {
+  .table { table-layout: fixed; }
+  .table th:nth-child(1) { width: 15%; }
+  .table th:nth-child(2) { width: 14%; }
+  .table th:nth-child(3) { width: 24%; }
+  .table th:nth-child(4) { width: 22%; }
+  .table th:nth-child(5) { width: 13%; }
+  .table th:nth-child(6) { width: 12%; }
+  .table .btn { white-space: nowrap; }
+  .table td { overflow-wrap: anywhere; }
+  .table .t-ipa { white-space: normal; }
+  .table .audio-row { flex-direction: column; align-items: stretch; }
+}
+
+/* Telefono e tablet: ogni parola diventa una scheda */
+@media (max-width: 74.99rem) {
   .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
-  .table tr { padding: var(--space-3) var(--space-2); border-bottom: 6px solid var(--c-bg); }
-  .table td { border: 0; padding: var(--space-2) var(--space-3); }
+  .table-wrap { background: none; border: 0; border-radius: 0; overflow: visible; }
+  .table tbody { display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+  .table tbody tr, .table tbody tr:hover {
+    background: var(--c-surface); border: var(--border-w) solid var(--c-border);
+    border-radius: var(--radius-lg); padding: var(--space-2); box-shadow: var(--shadow-sm);
+  }
+  .table td { border: 0; padding: var(--space-2) var(--space-3); overflow-wrap: anywhere; }
   .table td::before { content: attr(data-label); display: block; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.07em; font-weight: var(--fw-bold); color: var(--c-text-muted); margin-bottom: 2px; }
+}
+@media (min-width: 40rem) and (max-width: 74.99rem) {
+  .table tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 
 /* Lettura articolo */
