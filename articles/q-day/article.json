@@ -1,0 +1,274 @@
+{
+  "id": "q-day",
+  "title": "A quantum computing deadline looms. It threatens to kick off the biggest cybersecurity crisis ever",
+  "shortTitle": "Q-Day",
+  "icon": "🔐",
+  "source": "CNN",
+  "author": "Katie Hunt",
+  "date": "17 maggio 2026",
+  "description": "Quantum computing e cybersecurity: cosa succede quando i computer quantistici riusciranno a rompere la crittografia di oggi?",
+  "textFile": "testo.txt",
+  "headings": ["Invisible plumbing", "‘Warning shot’", "Biomedical devices at risk"],
+  "glossary": [
+    {
+      "id": "q-day", "term": "Q-Day", "ipa": "/ˈkjuː deɪ/",
+      "meaning": "The future day when quantum computers become powerful enough to break the encryption we use today.",
+      "example": "Nobody knows the exact date of Q-Day, but experts say we must prepare now.",
+      "it": "Il \"giorno Q\"", "forms": ["Q-Day"], "speak": "Q Day"
+    },
+    {
+      "id": "quantum-computer", "term": "quantum computer", "ipa": "/ˈkwɑːntəm kəmˈpjuːtər/",
+      "meaning": "A computer that uses the laws of quantum physics to solve some problems much faster than normal computers.",
+      "example": "A quantum computer could solve in hours a problem that would take normal computers thousands of years.",
+      "it": "Computer quantistico", "forms": ["quantum computers", "quantum computer"]
+    },
+    {
+      "id": "qubit", "term": "qubit", "ipa": "/ˈkjuːbɪt/",
+      "meaning": "The basic unit of information in a quantum computer; it can be 0 and 1 at the same time.",
+      "example": "The new chip has more qubits than the old one, so it is more powerful.",
+      "it": "Qubit (bit quantistico)", "forms": ["qubits", "qubit"]
+    },
+    {
+      "id": "encryption", "term": "encryption", "ipa": "/ɪnˈkrɪpʃən/",
+      "meaning": "The process of changing information into a secret code so that only authorized people can read it.",
+      "example": "Encryption protects our messages when we use WhatsApp.",
+      "it": "Cifratura, crittografia", "forms": ["encryption", "encrypted"]
+    },
+    {
+      "id": "decrypt", "term": "to decrypt", "ipa": "/diːˈkrɪpt/",
+      "meaning": "To change coded information back into a form that can be read.",
+      "example": "Only the person with the correct key can decrypt the file.",
+      "it": "Decifrare", "forms": ["decrypted", "decrypt"]
+    },
+    {
+      "id": "cryptography", "term": "cryptography", "ipa": "/krɪpˈtɑːɡrəfi/",
+      "meaning": "The science of creating and solving secret codes to protect information.",
+      "example": "Modern cryptography is based on very difficult mathematical problems.",
+      "it": "Crittografia", "forms": ["cryptography", "cryptographic", "cryptographically", "crytopgraphy"]
+    },
+    {
+      "id": "cybersecurity", "term": "cybersecurity", "ipa": "/ˌsaɪbərsɪˈkjʊrəti/",
+      "meaning": "The protection of computers, networks and data from attacks and theft.",
+      "example": "Banks spend a lot of money on cybersecurity.",
+      "it": "Sicurezza informatica", "forms": ["cybersecurity"]
+    },
+    {
+      "id": "crack", "term": "to crack", "ipa": "/kræk/",
+      "meaning": "(informal) To break a code, a password or a security system.",
+      "example": "The hackers tried to crack the password of the school website.",
+      "it": "Forzare, violare", "forms": ["crack"]
+    },
+    {
+      "id": "bad-actor", "term": "bad actor", "ipa": "/ˈbæd ˈæktər/",
+      "meaning": "A person, group or country that acts with harmful or criminal intentions.",
+      "example": "Bad actors often steal personal data to sell it online.",
+      "it": "Malintenzionato", "forms": ["bad actors", "bad actor"]
+    },
+    {
+      "id": "harvest", "term": "harvest now, decrypt later", "ipa": "/ˈhɑːrvɪst naʊ diːˈkrɪpt ˈleɪtər/",
+      "meaning": "A strategy in which attackers steal encrypted data today so they can read it in the future with a quantum computer.",
+      "example": "Governments are afraid of \"harvest now, decrypt later\" attacks on their secret files.",
+      "it": "\"Raccogli ora, decifra dopo\"", "forms": ["harvest now, decrypt later"]
+    },
+    {
+      "id": "adversary", "term": "adversary", "ipa": "/ˈædvərˌseri/",
+      "meaning": "An enemy or opponent, for example a hostile country.",
+      "example": "The country wants to protect its military secrets from any adversary.",
+      "it": "Avversario", "forms": ["adversaries", "adversary"]
+    },
+    {
+      "id": "pqc", "term": "post-quantum cryptography", "ipa": "/poʊst ˈkwɑːntəm krɪpˈtɑːɡrəfi/",
+      "meaning": "New types of encryption designed to stay safe even against quantum computers.",
+      "example": "Many companies are switching to post-quantum cryptography.",
+      "it": "Crittografia post-quantistica", "forms": ["post-quantum cryptography"]
+    },
+    {
+      "id": "encryption-key", "term": "encryption key", "ipa": "/ɪnˈkrɪpʃən kiː/",
+      "meaning": "A secret piece of information used to lock and unlock encrypted data.",
+      "example": "If someone steals your encryption key, they can read all your messages.",
+      "it": "Chiave di cifratura", "forms": ["encryption keys", "encryption key"]
+    },
+    {
+      "id": "algorithm", "term": "algorithm", "ipa": "/ˈælɡəˌrɪðəm/",
+      "meaning": "A set of step-by-step instructions that a computer follows to solve a problem.",
+      "example": "Social networks use an algorithm to choose which videos you see.",
+      "it": "Algoritmo", "forms": ["algorithms", "algorithm"]
+    },
+    {
+      "id": "threat", "term": "threat", "ipa": "/θret/",
+      "meaning": "Something or someone that can cause danger or damage.",
+      "example": "Viruses are a serious threat to old computers.",
+      "it": "Minaccia", "forms": ["threats", "threat"]
+    },
+    {
+      "id": "timeline", "term": "timeline", "ipa": "/ˈtaɪmlaɪn/",
+      "meaning": "The expected schedule of when something will happen.",
+      "example": "The company changed the timeline of the project.",
+      "it": "Tempistica", "forms": ["timeline"]
+    },
+    {
+      "id": "stability", "term": "stability", "ipa": "/stəˈbɪləti/",
+      "meaning": "The quality of staying steady and working without errors.",
+      "example": "Scientists are improving the stability of qubits to reduce errors.",
+      "it": "Stabilità", "forms": ["stability"]
+    },
+    {
+      "id": "y2k", "term": "Y2K", "ipa": "/ˌwaɪ tuː ˈkeɪ/",
+      "meaning": "The \"millennium bug\": the fear that computers would fail when the date changed to the year 2000.",
+      "example": "Many people remember the panic about Y2K in 1999.",
+      "it": "Millennium bug", "forms": ["Y2K"], "speak": "Y 2 K"
+    },
+    {
+      "id": "vulnerable", "term": "vulnerable", "ipa": "/ˈvʌlnərəbəl/",
+      "meaning": "Easy to attack, damage or hurt.",
+      "example": "Computers without updates are vulnerable to hackers.",
+      "it": "Vulnerabile", "forms": ["vulnerable"]
+    },
+    {
+      "id": "migration", "term": "migration", "ipa": "/maɪˈɡreɪʃən/",
+      "meaning": "Moving systems or data from an old technology to a new one.",
+      "example": "The migration to the new security system will take several years.",
+      "it": "Migrazione", "forms": ["migrations", "migration"]
+    },
+    {
+      "id": "rsa", "term": "RSA", "ipa": "/ˌɑːr es ˈeɪ/",
+      "meaning": "A very common encryption system, named after its three creators, based on the difficulty of factorizing big numbers.",
+      "example": "RSA protects many of the websites you visit every day.",
+      "it": "RSA (sistema di cifratura)", "forms": ["RSA"], "speak": "R S A"
+    },
+    {
+      "id": "ecc", "term": "elliptic curve cryptography", "ipa": "/ɪˈlɪptɪk kɜːrv krɪpˈtɑːɡrəfi/",
+      "meaning": "A type of encryption based on mathematical curves; it is used, for example, by cryptocurrencies.",
+      "example": "Most cryptocurrencies use elliptic curve cryptography to protect their wallets.",
+      "it": "Crittografia a curve ellittiche (ECC)", "forms": ["elliptic curve cryptography", "elliptical curve cryptography", "ECC"]
+    },
+    {
+      "id": "superposition", "term": "superposition", "ipa": "/ˌsuːpərpəˈzɪʃən/",
+      "meaning": "The quantum property that allows a qubit to be 0 and 1 at the same time.",
+      "example": "Thanks to superposition, a qubit can hold more information than a normal bit.",
+      "it": "Sovrapposizione (quantistica)", "forms": ["superposition"]
+    },
+    {
+      "id": "factorizing", "term": "factorizing", "ipa": "/ˈfæktəraɪzɪŋ/",
+      "meaning": "Breaking a big number into smaller numbers that, multiplied together, give the original number.",
+      "example": "Factorizing a very large number is extremely hard for a normal computer.",
+      "it": "Scomposizione in fattori", "forms": ["factorizing"]
+    },
+    {
+      "id": "qkc", "term": "quantum key cryptography", "ipa": "/ˈkwɑːntəm kiː krɪpˈtɑːɡrəfi/",
+      "meaning": "A method that uses the laws of physics, and particles of light, to share a secret key safely.",
+      "example": "Quantum key cryptography needs special and expensive equipment.",
+      "it": "Crittografia a chiave quantistica", "forms": ["quantum key cryptography"]
+    },
+    {
+      "id": "blockchain", "term": "blockchain", "ipa": "/ˈblɑːktʃeɪn/",
+      "meaning": "A digital record, shared by many computers, where information cannot be changed easily; cryptocurrencies use it.",
+      "example": "Every Bitcoin transaction is saved on a blockchain.",
+      "it": "Blockchain (catena di blocchi)", "forms": ["blockchains", "blockchain"]
+    },
+    {
+      "id": "decentralized", "term": "decentralized", "ipa": "/diːˈsentrəlaɪzd/",
+      "meaning": "Not controlled by one single person or company, but shared among many.",
+      "example": "The internet is decentralized: no single company owns it.",
+      "it": "Decentralizzato", "forms": ["decentralized"]
+    },
+    {
+      "id": "peer-reviewed", "term": "peer-reviewed", "ipa": "/ˈpɪr rɪˈvjuːd/",
+      "meaning": "Checked by other experts before being published.",
+      "example": "The study is not peer-reviewed yet, so we must be careful.",
+      "it": "Sottoposto a revisione paritaria (controllato da altri esperti)", "forms": ["peer-reviewed"]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Google warned that quantum computers may be able to hack some encrypted systems by which year?",
+      "options": ["2029", "2035", "2050", "2024"],
+      "explain": "Google ha indicato il 2029 come obiettivo: la finestra per proteggere i dati è più stretta del previsto."
+    },
+    {
+      "q": "What does “harvest now, decrypt later” mean?",
+      "options": [
+        "Attackers steal encrypted data today and read it later with a quantum computer.",
+        "Companies collect data today and delete it later.",
+        "Banks save money now and spend it later on new computers.",
+        "Hackers decrypt messages and send them back immediately."
+      ],
+      "explain": "Le informazioni vengono rubate e conservate, poi decifrate quando esisterà un computer quantistico abbastanza potente."
+    },
+    {
+      "q": "Which institute publishes the Quantum Threat Timeline Report?",
+      "options": [
+        "The Global Risk Institute in Toronto",
+        "The Institute for Quantum Computing in Waterloo",
+        "The National Institute of Standards and Technology",
+        "Imperial College London"
+      ],
+      "explain": "Il rapporto è pubblicato dal Global Risk Institute di Toronto; Mosca lo scrive dal 2019."
+    },
+    {
+      "q": "What is the main challenge for the quantum computing field, according to the article?",
+      "options": [
+        "Making more stable physical qubits",
+        "Making computers cheaper than phones",
+        "Finding enough electricity for home users",
+        "Teaching people to write quantum programs"
+      ],
+      "explain": "I qubit sono delicati e funzionano solo in ambienti freddissimi e a vuoto spinto."
+    },
+    {
+      "q": "Which encryption algorithm, named after its three creators, is based on the difficulty of factorizing?",
+      "options": ["RSA", "AES", "Ethereum", "NIST"],
+      "explain": "RSA prende il nome da Rivest, Shamir e Adleman."
+    },
+    {
+      "q": "According to Google's research, how many fewer physical qubits are needed to solve the math puzzle behind ECC?",
+      "options": ["About 20 times fewer", "About 2 times fewer", "About 200 times fewer", "There is no difference"],
+      "explain": "Il testo parla di una riduzione di circa 20 volte (20-fold reduction)."
+    },
+    {
+      "q": "What does Dustin Moody say the average person needs to do?",
+      "options": [
+        "Nothing: rely on technology providers",
+        "Buy a quantum computer",
+        "Stop using the internet",
+        "Change every password every day"
+      ],
+      "explain": "Moody dice che le persone comuni devono affidarsi ai fornitori di tecnologia."
+    },
+    {
+      "q": "Which year does the White House recommend for adopting post-quantum cryptography?",
+      "options": ["2035", "2029", "2024", "2050"],
+      "explain": "La Casa Bianca raccomanda il 2035; il NIST ha già pubblicato i nuovi algoritmi nel 2024."
+    },
+    {
+      "q": "Why does Catherine Mulligan think there was no Y2K disaster?",
+      "options": [
+        "Because everyone worked hard to prevent it.",
+        "Because computers were turned off on December 31, 1999.",
+        "Because the problem was never real.",
+        "Because nobody used computers in 2000."
+      ],
+      "explain": "Secondo Mulligan non c'è stato il disastro Y2K proprio perché tutti hanno lavorato per evitarlo."
+    },
+    {
+      "q": "Why are insulin pumps and pacemakers a problem for post-quantum security?",
+      "options": [
+        "They have too little power for demanding security protocols.",
+        "They are too big to be updated.",
+        "They do not use any wireless connection.",
+        "They are too expensive to produce."
+      ],
+      "explain": "Sono dispositivi piccoli con poca energia: non riescono a eseguire protocolli di sicurezza molto pesanti."
+    },
+    {
+      "q": "How long do cryptographic migrations usually take, according to Moody?",
+      "options": ["10 to 20 years", "1 to 2 years", "About 5 months", "More than 50 years"],
+      "explain": "Le migrazioni del passato hanno richiesto da 10 a 20 anni, e questa sarà più complicata."
+    },
+    {
+      "q": "What percentage of businesses still lack a road map for quantum security threats (data cited by McKinsey)?",
+      "options": ["Just over 90%", "About 10%", "About 50%", "Less than 1%"],
+      "explain": "Poco più del 90% delle aziende non ha ancora un piano."
+    }
+  ]
+}

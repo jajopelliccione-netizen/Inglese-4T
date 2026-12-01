@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inglese 4T</title>
+  <meta name="description" content="Il sito della classe 4T per studiare inglese: articoli, glossario con pronuncia, flashcard e test.">
+  <meta name="theme-color" content="#3f3cc7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233f3cc7'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E4T%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script>(function(){try{var t=JSON.parse(localStorage.getItem('i4t:v1')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="brand__logo" aria-hidden="true">4T</span> Inglese 4T</a>
+      <button type="button" class="btn btn--icon btn--ghost" data-theme-toggle aria-label="Cambia tema">🌙</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero__orbs" aria-hidden="true"><i class="orb"></i><i class="orb"></i><i class="orb"></i><i class="orb"></i></div>
+      <div class="container">
+        <h1 class="hero__title">Inglese 4T</h1>
+        <p class="hero__lead">Il sito della classe per studiare inglese: articoli, parole nuove con pronuncia, flashcard e test.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" aria-labelledby="sezioni" style="padding-top:0">
+        <h2 id="sezioni">Sezioni</h2>
+        <div id="cards" class="grid grid--2"><p class="muted">Caricamento…</p></div>
+      </section>
+
+      <section class="section" style="padding-top:0">
+        <div id="wod" class="card wod" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container">Inglese 4T · fatto dalla classe, per la classe</div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
