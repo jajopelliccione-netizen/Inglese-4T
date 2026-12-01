@@ -397,7 +397,7 @@
     }
 
     function makeQuestions(random) {
-      var rnd = random ? Math.random : I.mulberry32(2026);
+      var rnd = Math.random; /* le domande cambiano a ogni test */
       var pool = shuffle(G.slice(), rnd);
       var p = 0;
       function next() { return p < pool.length ? pool[p++] : pool[Math.floor(rnd() * pool.length)]; }
@@ -459,14 +459,14 @@
         });
       }
       var content = (data.quiz || []).slice();
-      if (random) shuffle(content, rnd);
+      shuffle(content, rnd);
       content.slice(0, 8).forEach(function (cq) {
         qs.push({
           kind: 'Comprensione', type: 'mcq', prompt: cq.q,
           options: shuffle(cq.options.slice(), rnd), correct: cq.options[0], explain: cq.explain
         });
       });
-      if (random) shuffle(qs, rnd);
+      shuffle(qs, rnd);
       return qs;
     }
 
@@ -528,8 +528,22 @@
       return mcqUI(q, onReady, q.context ? h('p', { class: 'q-context' }, q.context) : null);
     }
 
+    /* Realizzazione = precisione × (70% + 30% × velocità).
+       Velocità: 100% se rispondi in 8 secondi a domanda o meno, 0% da 40 secondi a domanda in su. */
+    function fmtTime(sec) { return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+    function calcPerf(correct, total, sec) {
+      var acc = correct / total;
+      var fast = 8 * total, slow = 40 * total;
+      var speed = Math.max(0, Math.min(1, (slow - sec) / (slow - fast)));
+      return {
+        acc: Math.round(acc * 100),
+        speed: Math.round(speed * 100),
+        perf: Math.round(acc * (0.7 + 0.3 * speed) * 1000) / 10
+      };
+    }
+
     function leaderboardNode() {
-      var list = (state.scores[ID] || []).slice(0, 10);
+      var list = (state.scores[ID] || []).filter(function (s) { return typeof s.perf === 'number'; }).slice(0, 10);
       var medals = ['🥇', '🥈', '🥉'];
       return h('section', { class: 'card', 'aria-labelledby': 'lb-title' },
         h('h3', { id: 'lb-title' }, '🏆 Classifica (su questo dispositivo)'),
@@ -537,10 +551,12 @@
           ? h('ol', { class: 'leaderboard' }, list.map(function (s, i) {
             return h('li', null,
               h('span', { class: 'pos', 'aria-label': 'Posizione ' + (i + 1) }, medals[i] || String(i + 1)),
-              h('span', null, s.name, h('span', { class: 'small muted' }, ' · ' + new Date(s.date).toLocaleDateString('it-IT'))),
-              h('span', { class: 'pts' }, s.score + '/' + s.total));
+              h('span', null, s.name,
+                h('span', { class: 'small muted', style: 'display:block' }, s.score + '/' + s.total + ' giuste · ⏱ ' + fmtTime(s.time) + ' · ' + new Date(s.date).toLocaleDateString('it-IT'))),
+              h('span', { class: 'pts' }, String(s.perf).replace('.', ',') + '%'));
           }))
-          : h('p', { class: 'muted', style: 'margin:0' }, 'Ancora nessun punteggio. Fai il test e salva il tuo risultato!'));
+          : h('p', { class: 'muted', style: 'margin:0' }, 'Ancora nessun punteggio. Fai il test e salva il tuo risultato!'),
+        h('p', { class: 'small muted', style: 'margin:12px 0 0' }, 'Realizzazione = precisione × (70% + 30% velocità). Più risposte giuste in meno tempo = percentuale più alta.'));
     }
 
     function buildQuizPanel() {
@@ -550,16 +566,24 @@
         box.replaceChildren(
           h('h2', null, 'Test interattivo'),
           h('div', { class: 'card stack' },
-            h('p', { style: 'margin:0' }, 'Domande a risposta multipla, abbinamenti, frasi da completare e ascolto. Dopo ogni risposta vedi subito la correzione.'),
+            h('p', { style: 'margin:0' }, 'Domande a risposta multipla, abbinamenti, frasi da completare e ascolto. Le domande cambiano a ogni test. Dopo ogni risposta vedi subito la correzione.'),
             h('div', { class: 'row' },
               h('span', { class: 'chip' }, '25 domande'),
+              h('span', { class: 'chip' }, '⏱ cronometrato'),
               h('span', { class: 'chip chip--accent' }, 'Glossario + contenuto dell’articolo')),
-            h('button', { type: 'button', class: 'btn btn--primary btn--block', onclick: function () { run(makeQuestions(false)); } }, 'Inizia il test')),
+            h('p', { class: 'small muted', style: 'margin:0' }, 'Il tempo parte con la prima domanda. In classifica conta la realizzazione: risposte giuste e velocità insieme.'),
+            h('button', { type: 'button', class: 'btn btn--primary btn--block', onclick: function () { run(makeQuestions()); } }, 'Inizia il test')),
           h('div', { style: 'margin-top:16px' }, leaderboardNode()));
       }
 
       function run(qs) {
         var i = 0, score = 0, log = [];
+        var t0 = Date.now();
+        var timeEl = h('span', { 'aria-hidden': 'true' }, '⏱ 0:00');
+        var tick = setInterval(function () {
+          if (!timeEl.isConnected) { clearInterval(tick); return; }
+          timeEl.textContent = '⏱ ' + fmtTime(Math.floor((Date.now() - t0) / 1000));
+        }, 1000);
         window.scrollTo(0, 0);
 
         function renderQ() {
@@ -589,7 +613,8 @@
           box.replaceChildren(
             h('div', { class: 'quiz-top' },
               h('span', null, 'Domanda ' + (i + 1) + ' di ' + qs.length),
-              h('span', null, 'Punti: ' + score)),
+              timeEl,
+              h('span', null, 'Giuste: ' + score)),
             h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(qs.length), 'aria-valuenow': String(i), 'aria-label': 'Avanzamento del test', style: 'margin-bottom:16px' },
               h('span', { style: 'width:' + ((i / qs.length) * 100) + '%' })),
             h('div', { class: 'card q-card' },
@@ -599,8 +624,11 @@
         }
 
         function finish() {
+          clearInterval(tick);
           var total = qs.length;
-          var pct = Math.round((score / total) * 100);
+          var sec = Math.round((Date.now() - t0) / 1000);
+          var P = calcPerf(score, total, sec);
+          var pct = P.acc;
           var msg = pct >= 90 ? 'Eccellente! 🏆' : pct >= 70 ? 'Molto bene! 👏' : pct >= 50 ? 'Sufficiente: ripassa le parole difficili 📚' : 'Ripassa glossario e flashcard e riprova 💪';
           var lbSlot = h('div', { style: 'margin-top:16px' }, leaderboardNode());
           var nameInput = h('input', { class: 'input', id: 'sc-name', type: 'text', maxlength: '20', value: state.lastName || '', placeholder: 'Il tuo nome', autocomplete: 'nickname' });
@@ -611,8 +639,9 @@
             e.preventDefault();
             var name = nameInput.value.trim().slice(0, 20) || 'Anonimo';
             var list = state.scores[ID] || [];
-            list.push({ name: name, score: score, total: total, pct: pct, date: new Date().toISOString() });
-            list.sort(function (a, b) { return b.pct - a.pct || new Date(a.date) - new Date(b.date); });
+            list.push({ name: name, score: score, total: total, pct: pct, time: sec, perf: P.perf, date: new Date().toISOString() });
+            list = list.filter(function (s) { return typeof s.perf === 'number'; });
+            list.sort(function (a, b) { return b.perf - a.perf || a.time - b.time; });
             state.scores[ID] = list.slice(0, 10);
             state.lastName = name;
             I.save();
@@ -636,10 +665,15 @@
             h('div', { class: 'card score-card' },
               h('p', { class: 'card__meta' }, 'Risultato finale'),
               h('div', { class: 'score-big', 'aria-label': 'Punteggio ' + score + ' su ' + total }, score + '/' + total),
-              h('p', { style: 'font-size:var(--fs-xl);font-weight:700;margin:12px 0 4px' }, pct + '% · ' + msg),
+              h('p', { style: 'font-size:var(--fs-xl);font-weight:700;margin:12px 0 4px' }, msg),
+              h('div', { class: 'row', style: 'justify-content:center;margin:12px 0' },
+                h('span', { class: 'chip' }, '⏱ Tempo: ' + fmtTime(sec)),
+                h('span', { class: 'chip' }, 'Precisione: ' + P.acc + '%'),
+                h('span', { class: 'chip' }, 'Velocità: ' + P.speed + '%'),
+                h('span', { class: 'chip chip--accent' }, 'Realizzazione: ' + String(P.perf).replace('.', ',') + '%')),
               form,
               h('div', { class: 'row', style: 'justify-content:center;margin-top:20px' },
-                h('button', { type: 'button', class: 'btn btn--primary', onclick: function () { run(makeQuestions(true)); } }, '🔀 Rifai (domande in ordine casuale)'),
+                h('button', { type: 'button', class: 'btn btn--primary', onclick: function () { run(makeQuestions()); } }, '🔀 Rifai con nuove domande'),
                 h('button', { type: 'button', class: 'btn', onclick: function () { intro(); } }, 'Torna all’inizio'))),
             lbSlot, review);
           window.scrollTo(0, 0);

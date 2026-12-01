@@ -18,7 +18,7 @@
       h('p', { class: 'muted', style: 'margin:0' }, a.description),
       h('div', { class: 'row' },
         h('span', { class: 'chip' }, total + ' parole'),
-        best ? h('span', { class: 'chip chip--accent' }, 'Miglior test: ' + best.score + '/' + best.total) : null
+        best ? h('span', { class: 'chip chip--accent' }, 'Miglior test: ' + String(best.perf).replace('.', ',') + '%') : null
       ),
       h('div', null,
         h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(seen), 'aria-label': 'Parole viste' },

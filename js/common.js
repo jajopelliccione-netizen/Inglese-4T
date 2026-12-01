@@ -201,8 +201,8 @@
     },
     knownCount: function (a) { return Object.keys(state.known[a] || {}).length; },
     bestScore: function (a) {
-      var l = state.scores[a] || [];
-      return l.length ? l.slice().sort(function (x, y) { return y.pct - x.pct; })[0] : null;
+      var l = (state.scores[a] || []).filter(function (s) { return typeof s.perf === 'number'; });
+      return l.length ? l.slice().sort(function (x, y) { return y.perf - x.perf; })[0] : null;
     }
   };
 
