@@ -224,6 +224,7 @@
           h('span', { class: 'small muted' }, 'Dimensione testo:'),
           h('button', { type: 'button', class: 'btn btn--sm', 'aria-label': 'Riduci il testo', onclick: function () { scale(-0.1); } }, 'A−'),
           h('button', { type: 'button', class: 'btn btn--sm', 'aria-label': 'Ingrandisci il testo', onclick: function () { scale(0.1); } }, 'A+')),
+        h('div', { class: 'reading-tools' }, I.voiceSelect()),
         h('p', { class: 'hint' }, '💡 Le parole evidenziate fanno parte del glossario: toccale per vedere la scheda con pronuncia, significato e traduzione.'),
         prose,
         h('div', { class: 'next-step row', style: 'justify-content:center' },

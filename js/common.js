@@ -113,10 +113,26 @@
   /* ---------- audio (Web Speech API, en-US) ---------- */
   var synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
   var voice = null;
+  var NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|junior|organ|princess|ralph|trinoids|whisper|zarvox|fred|kathy|eloquence|compact/i;
+  function usVoices() {
+    if (!synth) return [];
+    return synth.getVoices().filter(function (v) { return /^en[-_]US$/i.test(v.lang) && !NOVELTY.test(v.name); });
+  }
+  function score(v) {
+    var s = 0;
+    if (/natural|neural|online/i.test(v.name)) s += 6;
+    if (/premium|enhanced/i.test(v.name)) s += 5;
+    if (/google us english/i.test(v.name)) s += 4;
+    if (/samantha|aria|jenny|ava|allison|evan|nicky|zoe|siri|joanna|matthew/i.test(v.name)) s += 3;
+    if (v.localService === false) s += 1;
+    return s;
+  }
   function pickVoice() {
     if (!synth) return;
-    var list = synth.getVoices();
-    voice = list.filter(function (v) { return /^en[-_]US$/i.test(v.lang); })[0] || null;
+    var list = usVoices();
+    var chosen = list.filter(function (v) { return v.voiceURI === state.voiceURI; })[0];
+    if (!chosen) chosen = list.slice().sort(function (a, b) { return score(b) - score(a); })[0];
+    voice = chosen || null;
   }
   if (synth) {
     pickVoice();
@@ -128,9 +144,28 @@
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
     if (voice) u.voice = voice;
-    u.rate = rate || 1;
+    u.rate = rate || 0.95;
     synth.speak(u);
     return true;
+  }
+
+  /* Menu per scegliere la voce (le voci dipendono dal dispositivo) */
+  function voiceSelect() {
+    var sel = h('select', { class: 'input', id: 'voice-select', 'aria-label': 'Voce audio', style: 'max-width:16rem' });
+    function fill() {
+      var list = usVoices().sort(function (a, b) { return score(b) - score(a); });
+      sel.replaceChildren.apply(sel, list.length
+        ? list.map(function (v) { return h('option', { value: v.voiceURI }, v.name); })
+        : [h('option', { value: '' }, 'Voce predefinita')]);
+      if (voice) sel.value = voice.voiceURI;
+    }
+    sel.addEventListener('change', function () {
+      state.voiceURI = sel.value; save(); pickVoice();
+      speak('Hello! This is my voice.', 0.95);
+    });
+    fill();
+    if (synth && synth.addEventListener) synth.addEventListener('voiceschanged', function () { pickVoice(); fill(); });
+    return h('label', { class: 'row small muted' }, 'Voce audio:', sel);
   }
 
   /* Coppia di pulsanti audio: normale e lento */
@@ -140,7 +175,7 @@
     var wrap = h('div', { class: 'audio-row' });
     wrap.append(
       h('button', { type: 'button', class: 'btn btn--soft btn--sm', 'aria-label': label + ' (velocità normale)', onclick: function (e) { e.stopPropagation(); speak(text, 1); } }, '🔊 Normale'),
-      h('button', { type: 'button', class: 'btn btn--soft btn--sm', 'aria-label': label + ' (velocità lenta)', onclick: function (e) { e.stopPropagation(); speak(text, 0.55); } }, '🐢 Lenta')
+      h('button', { type: 'button', class: 'btn btn--soft btn--sm', 'aria-label': label + ' (velocità lenta)', onclick: function (e) { e.stopPropagation(); speak(text, 0.7); } }, '🐢 Lenta')
     );
     return wrap;
   }
@@ -175,7 +210,7 @@
     state: state, save: save, store: store,
     $: $, $$: $$, h: h, shuffle: shuffle, mulberry32: mulberry32, norm: norm,
     fetchJSON: fetchJSON, fetchText: fetchText,
-    toast: toast, speak: speak, audioButtons: audioButtons
+    toast: toast, speak: speak, audioButtons: audioButtons, voiceSelect: voiceSelect
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTheme);

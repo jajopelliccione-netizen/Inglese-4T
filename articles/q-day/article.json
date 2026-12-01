@@ -71,7 +71,7 @@
       "it": "\"Raccogli ora, decifra dopo\"", "forms": ["harvest now, decrypt later"]
     },
     {
-      "id": "adversary", "term": "adversary", "ipa": "/ˈædvərˌseri/",
+      "id": "adversary", "term": "adversary", "ipa": "/ˈædvərˌsɛri/",
       "meaning": "An enemy or opponent, for example a hostile country.",
       "example": "The country wants to protect its military secrets from any adversary.",
       "it": "Avversario", "forms": ["adversaries", "adversary"]
@@ -95,7 +95,7 @@
       "it": "Algoritmo", "forms": ["algorithms", "algorithm"]
     },
     {
-      "id": "threat", "term": "threat", "ipa": "/θret/",
+      "id": "threat", "term": "threat", "ipa": "/θrɛt/",
       "meaning": "Something or someone that can cause danger or damage.",
       "example": "Viruses are a serious threat to old computers.",
       "it": "Minaccia", "forms": ["threats", "threat"]
@@ -131,7 +131,7 @@
       "it": "Migrazione", "forms": ["migrations", "migration"]
     },
     {
-      "id": "rsa", "term": "RSA", "ipa": "/ˌɑːr es ˈeɪ/",
+      "id": "rsa", "term": "RSA", "ipa": "/ˌɑːr ɛs ˈeɪ/",
       "meaning": "A very common encryption system, named after its three creators, based on the difficulty of factorizing big numbers.",
       "example": "RSA protects many of the websites you visit every day.",
       "it": "RSA (sistema di cifratura)", "forms": ["RSA"], "speak": "R S A"
@@ -167,13 +167,13 @@
       "it": "Blockchain (catena di blocchi)", "forms": ["blockchains", "blockchain"]
     },
     {
-      "id": "decentralized", "term": "decentralized", "ipa": "/diːˈsentrəlaɪzd/",
+      "id": "decentralized", "term": "decentralized", "ipa": "/diːˈsɛntrəlaɪzd/",
       "meaning": "Not controlled by one single person or company, but shared among many.",
       "example": "The internet is decentralized: no single company owns it.",
       "it": "Decentralizzato", "forms": ["decentralized"]
     },
     {
-      "id": "peer-reviewed", "term": "peer-reviewed", "ipa": "/ˈpɪr rɪˈvjuːd/",
+      "id": "peer-reviewed", "term": "peer-reviewed", "ipa": "/ˌpɪr rɪˈvjuːd/",
       "meaning": "Checked by other experts before being published.",
       "example": "The study is not peer-reviewed yet, so we must be careful.",
       "it": "Sottoposto a revisione paritaria (controllato da altri esperti)", "forms": ["peer-reviewed"]
